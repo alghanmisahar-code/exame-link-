@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد اختبار التصميم الرقمي</title>
+    <style>
+        /* إعدادات التصميم العام - هادئ وحديث */
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary: #5da2d5;
+            --accent: #f3d250;
+            --text-dark: #333;
+            --success: #90ccf4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 90%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* شريط التقدم */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* المؤقت البصري */
+        .timer-badge {
+            background: var(--accent);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* الشاشات */
+        .screen { display: none; animation: slideIn 0.5s ease forwards; }
+        .active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* البطاقات التعليمية */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .info-card {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 6px solid var(--primary);
+            text-align: center;
+        }
+
+        .icon-large { font-size: 40px; margin-bottom: 10px; display: block; }
+
+        /* الأزرار */
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-main { background: var(--primary); color: white; }
+        .btn-alt { background: var(--accent); color: var(--text-dark); font-weight: bold; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* قسم "كيف أنفذ" */
+        .how-to-box {
+            background: #fffbe6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: right;
+            border: 1px dashed var(--accent);
+        }
+
+        .highlight { color: #e63946; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- شريط التقدم العلوي -->
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    
+    <!-- المؤقت البصري -->
+    <div style="text-align: center;">
+        <div class="timer-badge" id="visualTimer">⏳ الوقت المتبقي: 04:00:00</div>
+    </div>
+
+    <!-- 1. الشاشة الترحيبية -->
+    <div class="screen active" id="screen1">
+        <span class="icon-large">🎨</span>
+        <h1>مرحباً بكِ في اختبار التصميم الرقمي</h1>
+        <p>الاختبار عملي باستخدام برنامج <b>Adobe Photoshop</b></p>
+        <div class="info-card" style="border-right-color: var(--accent);">
+            <p>مدة الاختبار: 4 ساعات [3]</p>
+            <p>تأكدي من إحضار أدواتك وبطاقتك الجامعية [1]</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn-main" onclick="nextScreen(2)">ابدأ الاختبار</button>
+        </div>
+    </div>
+
+    <!-- 2. إعدادات الملف (بصري) -->
+    <div class="screen" id="screen2">
+        <h2>✅ الخطوة 1: افتحي ملف جديد</h2>
+        <div class="card-grid">
+            <div class="info-card"><span class="icon-large">📄</span><p>المقاس: <b>A4</b> [2]</p></div>
+            <div class="info-card"><span class="icon-large">🖨️</span><p>الدقة: <b>300 DPI</b> [2]</p></div>
+            <div class="info-card"><span class="icon-large">🎨</span><p>النظام: <b>RGB</b> [2]</p></div>
+        </div>
+        <div class="btn-group">
+            <button onclick="prevScreen(1)">السابق</button>
+            <button class="btn-main" onclick="nextScreen(3)">التالي</button>
+        </div>
+    </div>
+
+    <!-- 3. الأدوات المطلوبة -->
+    <div class="screen" id="screen3">
+        <h2>🛠️ الأدوات المطلوب استخدامها [2]</h2>
+        <div class="card-grid">
+            <div class="info-card"><span class="icon-large">✂️</span><p>أداة القص</p></div>
+            <div class="info-card"><span class="icon-large">🖌️</span><p>الفرشاة (صناعة خاصة)</p></div>
+            <div class="info-card"><span class="icon-large">🎭</span><p>Blending Modes</p></div>
+        </div>
+        <div class="btn-group">
+            <button onclick="prevScreen(2)">السابق</button>
+            <button class="btn-main" onclick="nextScreen(4)">كيف أنفذ المطلوب؟</button>
+        </div>
+    </div>
+
+    <!-- 4. كيف أنفذ؟ -->
+    <div class="screen" id="screen4">
+        <h2>💡 تعليمات التنفيذ</h2>
+        <div id="instructionContent">
+            <div class="how-to-box">
+                <b>• الـ Blending Mode:</b> تغيير طريقة دمج الطبقات مع بعضها.
+                <br><b>• الفرشاة:</b> قومي بصنع فرشاة جديدة واستخدميها في التصميم.
+                <br><b>• الحفظ:</b> يجب حفظ الملف بصيغة <span class="highlight">PSD</span> [3].
+            </div>
+        </div>
+        <div class="btn-group">
+            <button class="btn-alt" onclick="simplifyInstructions()">اشرحي لي بطريقة أسهل ✨</button>
+        </div>
+        <div class="btn-group">
+            <button onclick="prevScreen(3)">السابق</button>
+            <button class="btn-main" onclick="nextScreen(5)">اللمسات النهائية</button>
+        </div>
+    </div>
+
+    <!-- 5. اللمسات النهائية -->
+    <div class="screen" id="screen5">
+        <h2>✨ إضافات اختيارية [3]</h2>
+        <div class="card-grid">
+            <div class="info-card"><span class="icon-large">✍️</span><p>إضافة نصوص</p></div>
+            <div class="info-card"><span class="icon-large">🌓</span><p>ظل وإضاءة</p></div>
+        </div>
+        <div class="btn-group" style="margin-top:40px;">
+            <div class="info-card" style="width:100%; border-right-color: #28a745;">
+                <p>✅ تأكدي من تظليل ورقة الإجابة وكتابة بياناتك بدقة [1]</p>
+            </div>
+        </div>
+        <div class="btn-group">
+            <button onclick="prevScreen(4)">السابق</button>
+            <button class="btn-main" onclick="alert('بالتوفيق في اختبارك!')">إنهاء الدليل</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentScreen = 1;
+    const totalScreens = 5;
+
+    function updateProgress() {
+        const percent = ((currentScreen - 1) / (totalScreens - 1)) * 100;
+        document.getElementById('progressBar').style.width = percent + '%';
+    }
+
+    function nextScreen(num) {
+        document.getElementById('screen' + currentScreen).classList.remove('active');
+        currentScreen = num;
+        document.getElementById('screen' + currentScreen).classList.add('active');
+        updateProgress();
+    }
+
+    function prevScreen(num) {
+        document.getElementById('screen' + currentScreen).classList.remove('active');
+        currentScreen = num;
+        document.getElementById('screen' + currentScreen).classList.add('active');
+        updateProgress();
+    }
+
+    // زر تبسيط التعليمات
+    function simplifyInstructions() {
+        const content = document.getElementById('instructionContent');
+        content.innerHTML = `
+            <div class="how-to-box" style="background:#e3f2fd;">
+                <b>1.</b> استخدمي دمج الطبقات.<br>
+                <b>2.</b> اصنعي فرشاة جديدة.<br>
+                <b>3.</b> احفظي ملفك بصيغة <b>PSD</b>.
+            </div>
+        `;
+    }
+
+    // المؤقت البصري (4 ساعات)
+    let seconds = 4 * 60 * 60;
+    const timerEl = document.getElementById('visualTimer');
+
+    setInterval(() => {
+        if (seconds <= 0) return;
+        seconds--;
+        let h = Math.floor(seconds / 3600);
+        let m = Math.floor((seconds % 3600) / 60);
+        let s = seconds % 60;
+        timerEl.innerText = `⏳ الوقت المتبقي: ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        
+        // تغيير اللون عند اقتراب الوقت
+        if(seconds < 1800) timerEl.style.background = '#ffadad'; 
+    }, 1000);
+</script>
+
+</body>
+</html>
